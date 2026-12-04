@@ -9,6 +9,7 @@
 /* globals appointmentsData */
 /* globals eventSources */
 /* globals marked */
+/* globals DOMPurify */
 /* exported calendarInit */
 /* exported toggleEventSource */
 
@@ -25,6 +26,12 @@ const rotaractCalendarPickers = {};
  */
 const rotaractCalendarOptions = ( index, short, days, viewList, initView ) => ({
 	locale: appointmentsData.locale,
+	eventDataTransform( event ) {
+		if ( event.url && ! /^https?:\/\//i.test( event.url ) ) {
+			delete event.url;
+		}
+		return event;
+	},
 	initialView: days ? 'listDaysManual' : initView,
 	buttons: {
 		ownerButton: {
@@ -177,7 +184,7 @@ function createEventContent( eventInfo ) {
 		html += marked.parse(String(eventInfo.extendedProps.description));
 	}
 
-	return html;
+	return DOMPurify.sanitize( html, { ADD_ATTR: [ 'target' ] } );
 }
 
 /**
@@ -193,10 +200,14 @@ function createCalendarPicker( index ) {
 	el.classList.add( 'calendar-picker' );
 
 	eventSources.forEach(es => {
-		el.innerHTML += `<button type="button" class="calendar-owner" onclick="toggleEventSource(${index}, this)" data-owner="${es.title}">
-							 <span class="indicator" style="--bg-color: ${es.color}"></span>
-							 <span>${es.title}</span>
-						 </button>`;
+		const button = document.createElement( 'button' );
+		button.type = 'button';
+		button.className = 'calendar-owner';
+		button.dataset.owner = es.title;
+		button.addEventListener( 'click', () => toggleEventSource( index, button ) );
+		button.innerHTML = `<span class="indicator" style="--bg-color: ${es.color}"></span>`;
+		button.append( Object.assign( document.createElement( 'span' ), { textContent: es.title } ) );
+		el.append( button );
 	});
 
 	return el;

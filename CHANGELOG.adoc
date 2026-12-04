@@ -10,6 +10,10 @@ The format is based on https://keepachangelog.com/en/1.0.0/[Keep a Changelog], a
 
 == {compare}/v5.1.0\...main[Unreleased]
 
+=== Security
+
+* Event content from calendar feeds (title, owner, location, markdown description) is sanitized with DOMPurify before rendering, as recommended by marked, and event URLs are limited to http(s). A quote in a location can no longer inject attributes.
+
 === Fixed
 
 * ICS proxy fetches feeds through `wp_safe_remote_get` (no requests to internal hosts), restricts feed URLs to http(s), returns 502 for failed feeds and caches successful responses for 10 minutes.

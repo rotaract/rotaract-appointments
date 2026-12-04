@@ -12,7 +12,15 @@ The format is based on https://keepachangelog.com/en/1.0.0/[Keep a Changelog], a
 
 === Fixed
 
+* ICS proxy fetches feeds through `wp_safe_remote_get` (no requests to internal hosts), restricts feed URLs to http(s), returns 502 for failed feeds and caches successful responses for 10 minutes.
+* Shortcode attributes `views`, `init`, `style` and `days` are validated; unknown values fall back to defaults.
+* No PHP warnings or errors when no feeds, owners or Aurora data are configured.
 * Short style (`style="short"`): times and titles of list events were cut off in narrow containers such as sidebars, because FullCalendar 7 keeps them on a single line. They wrap again.
+
+=== Changed
+
+* Vendor assets are versioned with the plugin version for cache busting; no manual version strings to maintain.
+* Dependabot checks npm weekly.
 
 == {compare}/v5.0.1\...v5.1.0[5.1.0]
 

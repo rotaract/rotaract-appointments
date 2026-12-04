@@ -352,10 +352,10 @@ class Rotaract_Appointments_Admin {
 
 		$new_input = array();
 		// Re-indexing the array.
-		foreach ( $input as $feed ) {
-			$name  = sanitize_text_field( $feed['name'] );
-			$url   = $feed['url'];
-			$color = sanitize_hex_color( $feed['color'] );
+		foreach ( $input ?? array() as $feed ) {
+			$name  = sanitize_text_field( $feed['name'] ?? '' );
+			$url   = esc_url_raw( trim( $feed['url'] ?? '' ), array( 'http', 'https' ) );
+			$color = sanitize_hex_color( $feed['color'] ?? '' );
 			if ( empty( $name ) || empty( $url ) || empty( $color ) ) {
 				continue;
 			}

@@ -127,7 +127,7 @@ class Rotaract_Appointments_Public {
 						'required'          => true,
 						'validate_callback' => function ( $param ) {
 							// Check if the given name is present in feeds.
-							return in_array( urldecode( $param ), array_column( get_option( 'rotaract_appointment_ics' ), 'name' ), true );
+							return in_array( urldecode( $param ), array_column( self::get_feeds(), 'name' ), true );
 						},
 					),
 				),
@@ -140,15 +140,59 @@ class Rotaract_Appointments_Public {
 	 *
 	 * @param array $data Request data.
 	 * @since    2.1.1
+	/**
+	 * Configured ICS feeds.
+	 *
+	 * @return array List of feeds, empty if none are configured.
 	 */
-	public function proxy_ics( $data ): WP_HTTP_Response {
+	private static function get_feeds(): array {
+		$feeds = get_option( 'rotaract_appointment_ics' );
+		return is_array( $feeds ) ? $feeds : array();
+	}
 
-		$feed_name      = urldecode( $data['name'] );
-		$feed_index_key = array_search( $feed_name, array_column( get_option( 'rotaract_appointment_ics' ), 'name' ), true );
-		$feed_url       = get_option( 'rotaract_appointment_ics' )[ $feed_index_key ]['url'];
+	/**
+	 * Fetches an ICS feed. Only public http(s) hosts are allowed, results are cached.
+	 *
+	 * @param string $url Feed URL.
+	 * @return string|WP_Error Feed body.
+	 */
+	private static function fetch_ics( string $url ): string|WP_Error {
+		$cache_key = 'rotaract_ics_' . md5( $url );
+		$cached    = get_transient( $cache_key );
+		if ( is_string( $cached ) ) {
+			return $cached;
+		}
 
-		$feed_data      = wp_remote_get( $feed_url );
-		$feed_data_body = wp_remote_retrieve_body( $feed_data );
+		$res = wp_safe_remote_get(
+			$url,
+			array(
+				'timeout'             => 10,
+				'limit_response_size' => 5 * MB_IN_BYTES,
+			)
+		);
+		if ( is_wp_error( $res ) ) {
+			return $res;
+		}
+		if ( 200 !== wp_remote_retrieve_response_code( $res ) ) {
+			return new WP_Error( 'rotaract_ics_status', 'Unexpected response code' );
+		}
+
+		$body = wp_remote_retrieve_body( $res );
+		set_transient( $cache_key, $body, 10 * MINUTE_IN_SECONDS );
+		return $body;
+	}
+
+	 */
+	public function proxy_ics( $data ): WP_HTTP_Response|WP_Error {
+
+		$feeds     = self::get_feeds();
+		$feed_name = urldecode( $data['name'] );
+		$feed_url  = $feeds[ array_search( $feed_name, array_column( $feeds, 'name' ), true ) ]['url'];
+
+		$feed_data_body = self::fetch_ics( $feed_url );
+		if ( is_wp_error( $feed_data_body ) ) {
+			return new WP_Error( 'rotaract_ics_unavailable', __( 'Calendar feed unavailable.', 'rotaract-appointments' ), array( 'status' => 502 ) );
+		}
 
 		$response = new WP_HTTP_Response(
 			$feed_data_body,

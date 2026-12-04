@@ -283,7 +283,8 @@ class Rotaract_Appointments_Public {
 	 */
 	public function init_calendar(): void {
 		$owners = get_option( 'rotaract_appointment_owners' );
-		$feeds  = get_option( 'rotaract_appointment_ics' );
+		$owners = is_array( $owners ) ? $owners : array();
+		$feeds  = self::get_feeds();
 
 		$shortcodes = array();
 		foreach ( $this->shortcode_atts as $shortcode_att ) {
@@ -309,8 +310,7 @@ class Rotaract_Appointments_Public {
 			}
 		}
 
-		if ( is_array( $feeds ) ) {
-			foreach ( $feeds as $feed ) {
+		foreach ( $feeds as $feed ) {
 				$event_sources[] = array(
 					'id'        => $feed['name'],
 					'title'     => $feed['name'],
@@ -319,7 +319,6 @@ class Rotaract_Appointments_Public {
 					'textColor' => '#fff',
 					'format'    => 'ics',
 				);
-			}
 		}
 
 		include $this->get_partial( 'shortcode.php' );

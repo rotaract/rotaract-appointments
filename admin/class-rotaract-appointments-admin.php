@@ -241,6 +241,7 @@ class Rotaract_Appointments_Admin {
 
 		// Get the value of the setting we've registered with register_setting().
 		$selected_owners = get_option( 'rotaract_appointment_owners' );
+		$selected_owners = is_array( $selected_owners ) ? $selected_owners : array();
 		$orgs            = $this->aurora_get_orgs();
 
 		include $this->get_partial( 'field-appointment-owners.php' );
@@ -252,12 +253,12 @@ class Rotaract_Appointments_Admin {
 	 * @since  5.0.0
 	 * @return array of organizations
 	 */
-	public function aurora_get_orgs(): object {
+	public function aurora_get_orgs(): array|object {
 		if ( ! defined( 'ROTARACT_AURORA_URL' ) ) {
 			return array();
 		}
 
-		$res      = wp_remote_get(
+		$res  = wp_remote_get(
 			ROTARACT_AURORA_URL . '/calendars/hosts',
 			array(
 				'headers' => array(
@@ -265,9 +266,9 @@ class Rotaract_Appointments_Admin {
 				),
 			)
 		);
-		$res_body = wp_remote_retrieve_body( $res );
+		$orgs = json_decode( wp_remote_retrieve_body( $res ) );
 
-		return json_decode( $res_body );
+		return is_array( $orgs ) || is_object( $orgs ) ? $orgs : array();
 	}
 
 
@@ -281,7 +282,7 @@ class Rotaract_Appointments_Admin {
 	 * @param string|null $owner_type The owner's type.
 	 * @param string|null $owner_color Selected color.
 	 */
-	private function print_appointment_owners_line( bool $is_prototype, int $index = -1, string $owner_name = null, string $owner_slug = null, string $owner_type = null, string $owner_color = null ): void { // phpcs:ignore
+	private function print_appointment_owners_line( bool $is_prototype, int $index = -1, ?string $owner_name = null, ?string $owner_slug = null, ?string $owner_type = null, ?string $owner_color = null ): void { // phpcs:ignore
 		$color_palette = $this->get_palette();
 
 		include $this->get_partial( 'field-appointment-owner.php' );
@@ -295,6 +296,7 @@ class Rotaract_Appointments_Admin {
 	public function appointment_ics_field( array $args ): void { // phpcs:ignore
 		// Get the value of the setting we've registered with register_setting().
 		$ics_feeds = get_option( 'rotaract_appointment_ics' );
+		$ics_feeds = is_array( $ics_feeds ) ? $ics_feeds : array();
 
 		include $this->get_partial( 'field-ics.php' );
 	}
@@ -308,7 +310,7 @@ class Rotaract_Appointments_Admin {
 	 * @param string|null $feed_url The ICS URL.
 	 * @param string|null $feed_color Selected color.
 	 */
-	private function print_ics_line( bool $is_new, int $index, string $feed_name = null, string $feed_url = null, string $feed_color = null ): void { // phpcs:ignore
+	private function print_ics_line( bool $is_new, int $index, ?string $feed_name = null, ?string $feed_url = null, ?string $feed_color = null ): void { // phpcs:ignore
 		$color_palette = $this->get_palette();
 
 		include $this->get_partial( 'field-ics-line.php' );
@@ -324,11 +326,11 @@ class Rotaract_Appointments_Admin {
 
 		$new_input = array();
 		// Re-indexing the array.
-		foreach ( $input as $owner ) {
-			$name  = sanitize_text_field( $owner['name'] );
-			$type  = sanitize_text_field( $owner['type'] );
-			$slug  = sanitize_text_field( $owner['slug'] );
-			$color = sanitize_hex_color( $owner['color'] );
+		foreach ( $input ?? array() as $owner ) {
+			$name  = sanitize_text_field( $owner['name'] ?? '' );
+			$type  = sanitize_text_field( $owner['type'] ?? '' );
+			$slug  = sanitize_text_field( $owner['slug'] ?? '' );
+			$color = sanitize_hex_color( $owner['color'] ?? '' );
 			if ( empty( $name ) || empty( $type ) || empty( $slug ) || empty( $color ) ) {
 				continue;
 			}

@@ -10,3 +10,4 @@ node_modules/@fullcalendar/icalendar/global.js
 node_modules/@floating-ui/core/dist/floating-ui.core.umd.min.js
 node_modules/@floating-ui/dom/dist/floating-ui.dom.umd.min.js
 node_modules/marked/lib/marked.umd.js
+node_modules/dompurify/dist/purify.min.js

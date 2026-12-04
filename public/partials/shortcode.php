@@ -16,7 +16,7 @@
 const eventSources = <?php echo wp_json_encode( $event_sources ); ?>;
 document.addEventListener("DOMContentLoaded", function() {
 	<?php foreach ( $shortcodes as $index => $shortcode_atts ) : ?>
-	calendarInit(<?php echo wp_json_encode( $index ); ?>, <?php echo esc_js( $shortcode_atts['short'] ); ?>, <?php echo esc_js( $shortcode_atts['days'] ); ?>, '<?php echo esc_js( $shortcode_atts['views'] ); ?>', '<?php echo esc_js( $shortcode_atts['init_view'] ); ?>');
+	calendarInit(<?php echo wp_json_encode( $index ); ?>, <?php echo wp_json_encode( $shortcode_atts['short'] ); ?>, <?php echo wp_json_encode( $shortcode_atts['days'] ); ?>, <?php echo wp_json_encode( $shortcode_atts['views'] ); ?>, <?php echo wp_json_encode( $shortcode_atts['init_view'] ); ?>);
 	<?php endforeach; ?>
 });
 </script>

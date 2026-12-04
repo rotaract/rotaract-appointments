@@ -23,6 +23,11 @@
 class Rotaract_Appointments_Public {
 
 	/**
+	 * Calendar views a shortcode may use.
+	 */
+	const VIEWS = array( 'listDay', 'listWeek', 'listMonth', 'listQuarter', 'listYear', 'dayGridDay', 'dayGridWeek', 'dayGridMonth' );
+
+	/**
 	 * The ID of this plugin.
 	 *
 	 * @since    1.0.0
@@ -136,11 +141,6 @@ class Rotaract_Appointments_Public {
 	}
 
 	/**
-	 * Return remote ICS feeds based on what was defined in Admin Panel.
-	 *
-	 * @param array $data Request data.
-	 * @since    2.1.1
-	/**
 	 * Configured ICS feeds.
 	 *
 	 * @return array List of feeds, empty if none are configured.
@@ -182,6 +182,33 @@ class Rotaract_Appointments_Public {
 		return $body;
 	}
 
+	/**
+	 * Restricts shortcode attributes to known values.
+	 *
+	 * @param array $atts Attributes as returned by shortcode_atts().
+	 * @return array Same keys, safe values; days is an int or null.
+	 */
+	public static function normalize_atts( array $atts ): array {
+		$views = array_values( array_intersect( explode( ',', (string) $atts['views'] ), self::VIEWS ) );
+		if ( ! $views ) {
+			$views = array( 'listQuarter', 'dayGridMonth' );
+		}
+		$init = in_array( $atts['init'], $views, true ) ? $atts['init'] : $views[0];
+		$days = absint( $atts['days'] );
+
+		return array(
+			'views' => implode( ',', $views ),
+			'init'  => $init,
+			'style' => 'short' === $atts['style'] ? 'short' : 'normal',
+			'days'  => $days ? $days : null,
+		);
+	}
+
+	/**
+	 * Return remote ICS feeds based on what was defined in Admin Panel.
+	 *
+	 * @param array $data Request data.
+	 * @since    2.1.1
 	 */
 	public function proxy_ics( $data ): WP_HTTP_Response|WP_Error {
 
@@ -234,15 +261,17 @@ class Rotaract_Appointments_Public {
 	 * @see init_calendar
 	 */
 	public function appointments_shortcode( array|string $atts ): string {
-		$this->shortcode_atts[] = shortcode_atts(
-			array(
-				'views' => 'listQuarter,dayGridMonth',
-				'init'  => 'listQuarter',
-				'style' => 'normal',
-				'days'  => 'null',
-			),
-			$atts,
-			'rotaract-appointments'
+		$this->shortcode_atts[] = self::normalize_atts(
+			shortcode_atts(
+				array(
+					'views' => 'listQuarter,dayGridMonth',
+					'init'  => 'listQuarter',
+					'style' => 'normal',
+					'days'  => '0',
+				),
+				$atts,
+				'rotaract-appointments'
+			)
 		);
 		add_action( 'wp_print_footer_scripts', array( $this, 'init_calendar' ), 999 );
 
@@ -261,7 +290,7 @@ class Rotaract_Appointments_Public {
 			$shortcodes[] = array(
 				'views'     => $shortcode_att['views'],
 				'init_view' => $shortcode_att['init'],
-				'short'     => 'short' === $shortcode_att['style'] ? 'true' : 'false',
+				'short'     => 'short' === $shortcode_att['style'],
 				'days'      => $shortcode_att['days'],
 			);
 		}

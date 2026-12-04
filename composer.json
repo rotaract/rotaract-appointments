@@ -26,7 +26,7 @@
 		"php": ">=8.2"
 	},
 	"require-dev": {
-		"wp-cli/wp-cli-bundle": "^v2.11.0",
+		"wp-cli/wp-cli-bundle": "^v3.0.0",
 		"wp-coding-standards/wpcs": "^3.1.0",
 		"phpcompatibility/php-compatibility": "^9.3.5",
 		"dealerdirect/phpcodesniffer-composer-installer": "^v1.0.0"

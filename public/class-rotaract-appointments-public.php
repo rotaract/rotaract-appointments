@@ -41,51 +41,6 @@ class Rotaract_Appointments_Public {
 	private string $version;
 
 	/**
-	 * The version of fullcalendar.
-	 *
-	 * @since    1.0.0
-	 * @access   private
-	 * @var      string    $fullcalendar_version    The current version of fullcalendar.
-	 */
-	private string $fullcalendar_version = '7.1.3';
-
-	/**
-	 * The version of ical.js.
-	 *
-	 * @since    3.0.0
-	 * @access   private
-	 * @var      string    $icaljs_version    The current version of ical.js.
-	 */
-	private string $icaljs_version = '2.2.1';
-
-	/**
-	 * The version of temporal-polyfill (required by fullcalendar).
-	 *
-	 * @since    5.1.0
-	 * @access   private
-	 * @var      string    $temporal_polyfill_version    The current version of temporal-polyfill.
-	 */
-	private string $temporal_polyfill_version = '1.0.6';
-
-	/**
-	 * The version of Floating UI
-	 *
-	 * @since    5.1.1
-	 * @access   private
-	 * @var      string    $floating_ui_version    The current version of Floating UI.
-	 */
-	private string $floating_ui_version = '1.8.0';
-
-	/**
-	 * The version of marked.js
-	 *
-	 * @since    3.0.0
-	 * @access   private
-	 * @var      string    $marked_version    The current version of marked.js.
-	 */
-	private string $marked_version = '18.1.1';
-
-	/**
 	 * The shortcode Arguments.
 	 *
 	 * @since    2.0.0
@@ -114,9 +69,9 @@ class Rotaract_Appointments_Public {
 	 */
 	public function enqueue_styles(): void {
 
-		wp_enqueue_style( 'fullcalendar', plugins_url( 'css/vendor/fullcalendar.css', __FILE__ ), array(), $this->fullcalendar_version );
-		wp_enqueue_style( 'fullcalendar-theme', plugins_url( 'css/vendor/fullcalendar-theme.css', __FILE__ ), array( 'fullcalendar' ), $this->fullcalendar_version );
-		wp_enqueue_style( 'fullcalendar-palette', plugins_url( 'css/vendor/fullcalendar-palette.css', __FILE__ ), array( 'fullcalendar-theme' ), $this->fullcalendar_version );
+		wp_enqueue_style( 'fullcalendar', plugins_url( 'css/vendor/fullcalendar.css', __FILE__ ), array(), $this->version );
+		wp_enqueue_style( 'fullcalendar-theme', plugins_url( 'css/vendor/fullcalendar-theme.css', __FILE__ ), array( 'fullcalendar' ), $this->version );
+		wp_enqueue_style( 'fullcalendar-palette', plugins_url( 'css/vendor/fullcalendar-palette.css', __FILE__ ), array( 'fullcalendar-theme' ), $this->version );
 		wp_enqueue_style( $this->rotaract_appointments, plugins_url( 'css/public.css', __FILE__ ), array(), $this->version );
 	}
 
@@ -127,18 +82,18 @@ class Rotaract_Appointments_Public {
 	 */
 	public function enqueue_scripts(): void {
 
-		wp_enqueue_script( 'ical-js', plugins_url( 'js/vendor/ical-js.js', __FILE__ ), array(), $this->icaljs_version, true );
+		wp_enqueue_script( 'ical-js', plugins_url( 'js/vendor/ical-js.js', __FILE__ ), array(), $this->version, true );
 
-		wp_enqueue_script( 'temporal-polyfill', plugins_url( 'js/vendor/temporal-polyfill.js', __FILE__ ), array(), $this->temporal_polyfill_version, true );
-		wp_enqueue_script( 'fullcalendar', plugins_url( 'js/vendor/fullcalendar.js', __FILE__ ), array( 'temporal-polyfill' ), $this->fullcalendar_version, true );
-		wp_enqueue_script( 'fullcalendar-locales', plugins_url( 'js/vendor/fullcalendar-locales.js', __FILE__ ), array( 'fullcalendar' ), $this->fullcalendar_version, true );
-		wp_enqueue_script( 'fullcalendar-theme', plugins_url( 'js/vendor/fullcalendar-theme.js', __FILE__ ), array( 'fullcalendar' ), $this->fullcalendar_version, true );
-		wp_enqueue_script( 'fullcalendar-ical', plugins_url( 'js/vendor/fullcalendar-icalendar.js', __FILE__ ), array( 'fullcalendar', 'ical-js' ), $this->fullcalendar_version, true );
+		wp_enqueue_script( 'temporal-polyfill', plugins_url( 'js/vendor/temporal-polyfill.js', __FILE__ ), array(), $this->version, true );
+		wp_enqueue_script( 'fullcalendar', plugins_url( 'js/vendor/fullcalendar.js', __FILE__ ), array( 'temporal-polyfill' ), $this->version, true );
+		wp_enqueue_script( 'fullcalendar-locales', plugins_url( 'js/vendor/fullcalendar-locales.js', __FILE__ ), array( 'fullcalendar' ), $this->version, true );
+		wp_enqueue_script( 'fullcalendar-theme', plugins_url( 'js/vendor/fullcalendar-theme.js', __FILE__ ), array( 'fullcalendar' ), $this->version, true );
+		wp_enqueue_script( 'fullcalendar-ical', plugins_url( 'js/vendor/fullcalendar-icalendar.js', __FILE__ ), array( 'fullcalendar', 'ical-js' ), $this->version, true );
 
-		wp_enqueue_script( 'floating-ui-core', plugins_url( 'js/vendor/floating-ui-core.js', __FILE__ ), array(), $this->floating_ui_version, true );
-		wp_enqueue_script( 'floating-ui-dom', plugins_url( 'js/vendor/floating-ui-dom.js', __FILE__ ), array( 'floating-ui-core' ), $this->floating_ui_version, true );
+		wp_enqueue_script( 'floating-ui-core', plugins_url( 'js/vendor/floating-ui-core.js', __FILE__ ), array(), $this->version, true );
+		wp_enqueue_script( 'floating-ui-dom', plugins_url( 'js/vendor/floating-ui-dom.js', __FILE__ ), array( 'floating-ui-core' ), $this->version, true );
 
-		wp_enqueue_script( 'marked', plugins_url( 'js/vendor/marked.js', __FILE__ ), array(), $this->marked_version, true );
+		wp_enqueue_script( 'marked', plugins_url( 'js/vendor/marked.js', __FILE__ ), array(), $this->version, true );
 
 		wp_enqueue_script( $this->rotaract_appointments, plugins_url( 'js/public.js', __FILE__ ), array( 'fullcalendar', 'fullcalendar-locales', 'fullcalendar-theme', 'fullcalendar-ical', 'floating-ui-dom', 'marked' ), $this->version, true );
 		wp_localize_script(

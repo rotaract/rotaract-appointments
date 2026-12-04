@@ -27,6 +27,9 @@ jobs:
       - name: Run PHPCS
         run: composer lint .
 
+      - name: Run tests
+        run: php tests/run.php
+
   jshint:
     runs-on: ubuntu-latest
 

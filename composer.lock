@@ -3296,16 +3296,16 @@
         },
         {
             "name": "wp-cli/wp-cli-bundle",
-            "version": "v3.0.0",
+            "version": "v3.0.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/wp-cli/wp-cli-bundle.git",
-                "reference": "c8037ced6efb8febaef3b39da6681b800b2d066b"
+                "reference": "d2704327eb74637d729ed8132a91bd1a8ae5b33a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/wp-cli/wp-cli-bundle/zipball/c8037ced6efb8febaef3b39da6681b800b2d066b",
-                "reference": "c8037ced6efb8febaef3b39da6681b800b2d066b",
+                "url": "https://api.github.com/repos/wp-cli/wp-cli-bundle/zipball/d2704327eb74637d729ed8132a91bd1a8ae5b33a",
+                "reference": "d2704327eb74637d729ed8132a91bd1a8ae5b33a",
                 "shasum": ""
             },
             "require": {
@@ -3338,7 +3338,7 @@
                 "wp-cli/site-health-command": "^1",
                 "wp-cli/super-admin-command": "^3",
                 "wp-cli/widget-command": "^3",
-                "wp-cli/wp-cli": "^3.0.0"
+                "wp-cli/wp-cli": "^3.0.1"
             },
             "require-dev": {
                 "symfony/finder": "^5.4",
@@ -3352,7 +3352,7 @@
             "type": "library",
             "extra": {
                 "branch-alias": {
-                    "dev-main": "3.0.x-dev"
+                    "dev-main": "3.x-dev"
                 },
                 "command-hints": {
                     "package": "The 'package' command is bundled with the WP-CLI Phar, but is an optional dependency of Composer-based installations. Run `composer require wp-cli/package-command` to add it, or manage WP-CLI packages as regular Composer dependencies of your project instead."
@@ -3373,7 +3373,7 @@
                 "issues": "https://github.com/wp-cli/wp-cli-bundle/issues",
                 "source": "https://github.com/wp-cli/wp-cli-bundle"
             },
-            "time": "2026-12-01T15:34:36+00:00"
+            "time": "2026-12-01T20:03:35+00:00"
         },
         {
             "name": "wp-cli/wp-config-transformer",

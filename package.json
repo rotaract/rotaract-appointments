@@ -19,7 +19,9 @@
 	"files": [],
 	"repository": "github:rotaract/rotaract-appointments",
 	"slug": "rotaract-appointments",
-	"scripts": {},
+	"scripts": {
+		"test": "build/copy-js.sh build/copylist-public && node --test tests/calendar.test.mjs"
+	},
 	"dependencies": {
 		"@floating-ui/core": "^1.8.0",
 		"@floating-ui/dom": "^1.8.0",
@@ -31,6 +33,7 @@
 		"temporal-polyfill": "^1.0.9"
 	},
 	"devDependencies": {
-		"jshint": "^2.13.6"
+		"jshint": "^2.13.6",
+		"playwright-core": "^1.66.1"
 	}
 }

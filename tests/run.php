@@ -19,6 +19,12 @@ function esc_url_raw( $url, $protocols ) {
 	return preg_match( '#^(' . implode( '|', $protocols ) . ')://#i', $url ) ? $url : '';
 }
 
+$routes = array();
+function register_rest_route( $namespace, $route, $args ) {
+	global $routes;
+	$routes[] = $args;
+}
+
 require __DIR__ . '/../public/class-rotaract-appointments-public.php';
 require __DIR__ . '/../admin/class-rotaract-appointments-admin.php';
 
@@ -56,6 +62,9 @@ check( 'ics javascript scheme', $admin->sanitize_rotaract_appointment_ics( array
 check( 'ics https kept', $admin->sanitize_rotaract_appointment_ics( array( array( 'name' => 'a', 'url' => ' https://example.org/c.ics ', 'color' => '#fff' ) ) ), array( array( 'name' => 'a', 'url' => 'https://example.org/c.ics', 'color' => '#fff' ) ) );
 check( 'owners null input', $admin->sanitize_rotaract_appointment_owners( null ), array() );
 check( 'owners missing keys', $admin->sanitize_rotaract_appointment_owners( array( array( 'name' => 'a' ) ) ), array() );
+
+( new Rotaract_Appointments_Public( 'x', '1' ) )->register_routes();
+check( 'ics route is public', $routes[0]['permission_callback'] ?? null, '__return_true' );
 
 echo $failed ? "$failed failed\n" : "ok\n";
 exit( $failed ? 1 : 0 );

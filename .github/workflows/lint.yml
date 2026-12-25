@@ -30,7 +30,7 @@ jobs:
       - name: Run tests
         run: php tests/run.php
 
-  jshint:
+  eslint:
     runs-on: ubuntu-latest
 
     steps:
@@ -43,5 +43,5 @@ jobs:
       - name: Install Node.js dependencies
         run: npm ci
 
-      - name: Run JSHint
-        run: npx jshint **/js/*.js
+      - name: Run ESLint
+        run: npx eslint public/js admin/js

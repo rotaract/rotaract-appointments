@@ -175,3 +175,18 @@ msgstr "MDIOs"
 #: includes/class-rotaract-appointments-public.php:124
 msgid "Calendars"
 msgstr "Kalender"
+
+#: admin/class-rotaract-appointments-admin.php
+#. translators: %s: name of the owner
+msgid "Owner \"%s\" was not saved because it is incomplete."
+msgstr "Verantwortliche \"%s\" wurde nicht gespeichert, weil Angaben fehlen."
+
+#: admin/class-rotaract-appointments-admin.php
+#. translators: %s: name or URL of the calendar feed
+msgid "Calendar feed \"%s\" was not saved: it needs a name, an http(s) URL and a color."
+msgstr "Kalender-Feed \"%s\" wurde nicht gespeichert: Er braucht einen Namen, eine http(s)-URL und eine Farbe."
+
+#: admin/class-rotaract-appointments-admin.php
+#. translators: 1: entered feed name, 2: saved feed name
+msgid "Calendar feed \"%1$s\" was saved as \"%2$s\" because names must be unique."
+msgstr "Kalender-Feed \"%1$s\" wurde als \"%2$s\" gespeichert, weil Namen eindeutig sein müssen."

@@ -57,7 +57,7 @@ function addOwner( name, slug, type ) {
 	let newIndex = 0;
 	owners.forEach(
 		function (owner) {
-			let i    = parseInt( owner.getAttribute( 'name' ).split( /[\[\]]/ )[1] );
+			let i    = parseInt( owner.getAttribute( 'name' ).split( /[[\]]/ )[1] );
 			newIndex = Math.max( newIndex, i );
 		}
 	);
@@ -95,7 +95,7 @@ function addFeed(event = null) {
 	let newIndex = 0;
 	owners.forEach(
 		function (feed) {
-			let i    = parseInt( feed.getAttribute( 'name' ).split( /[\[\]]/ )[1] );
+			let i    = parseInt( feed.getAttribute( 'name' ).split( /[[\]]/ )[1] );
 			newIndex = Math.max( newIndex, i );
 		}
 	);

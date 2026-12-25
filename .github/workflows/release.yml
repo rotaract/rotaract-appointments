@@ -72,6 +72,7 @@ jobs:
             --exclude "composer.json" \
             --exclude "composer.lock" \
             --exclude "devenv.*" \
+            --exclude "eslint.config.mjs" \
             --exclude "node_modules/*" \
             --exclude "package.json" \
             --exclude "package-lock.json" \

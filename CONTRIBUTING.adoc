@@ -44,6 +44,10 @@ build/copy-js.sh build/copylist-public
 node demo/serve.mjs   # → http://localhost:8080/
 ----
 
+== 🧪 Test the Calendar
+
+`npm test` runs the browser tests against the demo with the installed Chrome (`CHROME_PATH` selects another Chromium).
+
 == 🎊 Release a new Version
 
 NOTE: Keep in mind the rules of https://semver.org/[Semantic Versioning]!

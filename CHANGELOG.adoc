@@ -15,6 +15,8 @@ The format is based on https://keepachangelog.com/en/1.0.0/[Keep a Changelog], a
 * ICS proxy fetches feeds through `wp_safe_remote_get` (no requests to internal hosts), restricts feed URLs to http(s), returns 502 for failed feeds and caches successful responses for 10 minutes.
 * Shortcode attributes `views`, `init`, `style` and `days` are validated; unknown values fall back to defaults.
 * No PHP warnings or errors when no feeds, owners or Aurora data are configured.
+* ICS feeds with the same name no longer show the same events; duplicates are saved as "Name (2)".
+* Saving settings reports incomplete owners and feeds instead of dropping them silently, and no longer fails on malformed input.
 * Short style (`style="short"`): times and titles of list events were cut off in narrow containers such as sidebars, because FullCalendar 7 keeps them on a single line. They wrap again.
 
 === Changed

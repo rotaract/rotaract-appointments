@@ -22,7 +22,7 @@
 	"scripts": {},
 	"dependencies": {
 		"@floating-ui/core": "^1.8.1",
-		"@floating-ui/dom": "^1.8.0",
+		"@floating-ui/dom": "^1.8.1",
 		"@fullcalendar/icalendar": "^7.2.0",
 		"fullcalendar": "^7.2.0",
 		"ical.js": "^2.2.1",

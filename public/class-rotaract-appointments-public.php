@@ -98,9 +98,10 @@ class Rotaract_Appointments_Public {
 		wp_enqueue_script( 'floating-ui-core', plugins_url( 'js/vendor/floating-ui-core.js', __FILE__ ), array(), $this->version, true );
 		wp_enqueue_script( 'floating-ui-dom', plugins_url( 'js/vendor/floating-ui-dom.js', __FILE__ ), array( 'floating-ui-core' ), $this->version, true );
 
+		wp_enqueue_script( 'dompurify', plugins_url( 'js/vendor/dompurify.js', __FILE__ ), array(), $this->version, true );
 		wp_enqueue_script( 'marked', plugins_url( 'js/vendor/marked.js', __FILE__ ), array(), $this->version, true );
 
-		wp_enqueue_script( $this->rotaract_appointments, plugins_url( 'js/public.js', __FILE__ ), array( 'fullcalendar', 'fullcalendar-locales', 'fullcalendar-theme', 'fullcalendar-ical', 'floating-ui-dom', 'marked' ), $this->version, true );
+		wp_enqueue_script( $this->rotaract_appointments, plugins_url( 'js/public.js', __FILE__ ), array( 'fullcalendar', 'fullcalendar-locales', 'fullcalendar-theme', 'fullcalendar-ical', 'floating-ui-dom', 'marked', 'dompurify' ), $this->version, true );
 		wp_localize_script(
 			$this->rotaract_appointments,
 			'appointmentsData',

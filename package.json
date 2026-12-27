@@ -21,7 +21,7 @@
 	"slug": "rotaract-appointments",
 	"scripts": {},
 	"dependencies": {
-		"@floating-ui/core": "^1.8.0",
+		"@floating-ui/core": "^1.8.1",
 		"@floating-ui/dom": "^1.8.0",
 		"@fullcalendar/icalendar": "^7.2.0",
 		"fullcalendar": "^7.2.0",

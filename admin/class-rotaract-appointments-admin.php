@@ -319,19 +319,29 @@ class Rotaract_Appointments_Admin {
 	/**
 	 * Builds select tag containing grouped appointment options.
 	 *
-	 * @param array|null $input The POST data of the request on saving.
+	 * @param mixed $input The POST data of the request on saving.
 	 * @return array
 	 */
-	public function sanitize_rotaract_appointment_owners( ?array $input ): array {
+	public function sanitize_rotaract_appointment_owners( mixed $input ): array {
+		if ( null !== $input && ! is_array( $input ) ) {
+			return $this->keep_saved( 'rotaract_appointment_owners' );
+		}
 
 		$new_input = array();
 		// Re-indexing the array.
 		foreach ( $input ?? array() as $owner ) {
+			$owner = $this->string_fields( $owner );
 			$name  = sanitize_text_field( $owner['name'] ?? '' );
 			$type  = sanitize_text_field( $owner['type'] ?? '' );
 			$slug  = sanitize_text_field( $owner['slug'] ?? '' );
 			$color = sanitize_hex_color( $owner['color'] ?? '' );
 			if ( empty( $name ) || empty( $type ) || empty( $slug ) || empty( $color ) ) {
+				// The form always submits an empty prototype row; its color is preselected.
+				$entered = implode( '', array( $owner['name'] ?? '', $owner['type'] ?? '', $owner['slug'] ?? '' ) );
+				if ( '' !== $entered ) {
+					/* translators: %s: name of the owner */
+					$this->warn( sprintf( __( 'Owner "%s" was not saved because it is incomplete.', 'rotaract-appointments' ), $name ) );
+				}
 				continue;
 			}
 			$new_input[] = array(
@@ -347,27 +357,77 @@ class Rotaract_Appointments_Admin {
 	/**
 	 * Builds select tag containing grouped appointment options.
 	 *
-	 * @param array|null $input The POST data of the request on saving.
+	 * @param mixed $input The POST data of the request on saving.
 	 * @return array
 	 */
-	public function sanitize_rotaract_appointment_ics( ?array $input ): array {
+	public function sanitize_rotaract_appointment_ics( mixed $input ): array {
+		if ( null !== $input && ! is_array( $input ) ) {
+			return $this->keep_saved( 'rotaract_appointment_ics' );
+		}
 
 		$new_input = array();
 		// Re-indexing the array.
 		foreach ( $input ?? array() as $feed ) {
+			$feed  = $this->string_fields( $feed );
 			$name  = sanitize_text_field( $feed['name'] ?? '' );
 			$url   = esc_url_raw( trim( $feed['url'] ?? '' ), array( 'http', 'https' ) );
 			$color = sanitize_hex_color( $feed['color'] ?? '' );
 			if ( empty( $name ) || empty( $url ) || empty( $color ) ) {
+				$entered = trim( ( $feed['name'] ?? '' ) . ( $feed['url'] ?? '' ) );
+				if ( '' !== $entered ) {
+					/* translators: %s: name or URL of the calendar feed */
+					$this->warn( sprintf( __( 'Calendar feed "%s" was not saved: it needs a name, an http(s) URL and a color.', 'rotaract-appointments' ), $name ? $name : $url ) );
+				}
 				continue;
 			}
+			// Feeds are looked up by name, so names have to be unique.
+			$unique = $name;
+			$taken  = array_column( $new_input, 'name' );
+			$i      = 1;
+			while ( in_array( $unique, $taken, true ) ) {
+				$unique = "$name (" . ( ++$i ) . ')';
+			}
+			if ( $unique !== $name ) {
+				/* translators: 1: entered feed name, 2: saved feed name */
+				$this->warn( sprintf( __( 'Calendar feed "%1$s" was saved as "%2$s" because names must be unique.', 'rotaract-appointments' ), $name, $unique ) );
+			}
 			$new_input[] = array(
-				'name'  => $name,
+				'name'  => $unique,
 				'url'   => $url,
 				'color' => $color,
 			);
 		}
 		return array_values( $new_input );
+	}
+
+	/**
+	 * Keeps only the string fields of a submitted row.
+	 *
+	 * @param mixed $row Submitted row.
+	 * @return array
+	 */
+	private function string_fields( mixed $row ): array {
+		return is_array( $row ) ? array_filter( $row, 'is_string' ) : array();
+	}
+
+	/**
+	 * Saved value of an option, used when the submitted value is unusable.
+	 *
+	 * @param string $option Option name.
+	 * @return array
+	 */
+	private function keep_saved( string $option ): array {
+		$saved = get_option( $option );
+		return is_array( $saved ) ? $saved : array();
+	}
+
+	/**
+	 * Shows a warning on the settings page.
+	 *
+	 * @param string $message Plain text.
+	 */
+	private function warn( string $message ): void {
+		add_settings_error( 'rotaract_messages', 'rotaract_message', esc_html( $message ), 'warning' );
 	}
 
 	/**

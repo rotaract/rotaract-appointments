@@ -26,7 +26,7 @@
 		"@fullcalendar/icalendar": "^7.2.0",
 		"fullcalendar": "^7.2.0",
 		"ical.js": "^2.2.1",
-		"marked": "^18.4.2",
+		"marked": "^18.4.4",
 		"temporal-polyfill": "^1.0.9"
 	},
 	"devDependencies": {

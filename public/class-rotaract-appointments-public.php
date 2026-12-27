@@ -125,9 +125,10 @@ class Rotaract_Appointments_Public {
 			$namespace,
 			$base_ics,
 			array(
-				'methods'  => 'GET',
-				'callback' => array( $this, 'proxy_ics' ),
-				'args'     => array(
+				'methods'             => 'GET',
+				'permission_callback' => '__return_true',
+				'callback'            => array( $this, 'proxy_ics' ),
+				'args'                => array(
 					'name' => array(
 						'required'          => true,
 						'validate_callback' => function ( $param ) {
